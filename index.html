@@ -1,107 +1,161 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SHWE NYAR</title>
+
 <style>
 body {
- background:#101820;
- color:white;
- font-family:Arial,sans-serif;
- text-align:center;
- padding:20px;
+  margin: 0;
+  background: #101820;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  padding: 20px;
 }
-h1 {color:#FFD700;}
+
+h1 {
+  color: #FFD700;
+  letter-spacing: 4px;
+}
+
 #phone {
- background:linear-gradient(145deg,#173c35,#101820);
- border:3px solid #FFD700;
- border-radius:35px;
- padding:35px 15px;
- max-width:320px;
- margin:20px auto;
+  background: linear-gradient(145deg,#173c35,#101820);
+  background-size: cover;
+  background-position: center;
+  border: 3px solid #FFD700;
+  border-radius: 35px;
+  padding: 35px 15px;
+  max-width: 320px;
+  min-height: 340px;
+  margin: 20px auto;
+  box-shadow: 0 0 25px #000;
 }
-#clock {font-size:48px;}
-.apps {
- display:grid;
- grid-template-columns:repeat(3,1fr);
- gap:18px;
- margin-top:40px;
+
+#clock {
+  font-size: 55px;
+  font-weight: bold;
 }
+
+#date {
+  font-size: 16px;
+}
+
+.icons {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 18px;
+  margin-top: 70px;
+}
+
 .app {
- background:#ffffff22;
- border-radius:20px;
- padding:15px 5px;
- font-size:22px;
+  background: #ffffff25;
+  border-radius: 18px;
+  padding: 15px 5px;
+  font-size: 25px;
 }
+
 button {
- background:#FFD700;
- color:#101820;
- padding:13px;
- border:0;
- border-radius:12px;
- margin:5px;
- font-weight:bold;
+  background: #FFD700;
+  color: black;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 18px;
+  margin: 5px;
+  font-weight: bold;
+}
+
+input {
+  max-width: 280px;
+  margin: 15px auto;
 }
 </style>
 </head>
+
 <body>
 
 <h1>SHWE NYAR</h1>
 <p>Premium Theme Studio</p>
 
 <div id="phone">
-<div id="clock">00:00</div>
-<p id="date"></p>
-<div class="apps">
-<div class="app">📞</div>
-<div class="app">💬</div>
-<div class="app">📷</div>
-<div class="app">🎵</div>
-<div class="app">🌐</div>
-<div class="app">⚙️</div>
-</div>
+  <div id="clock">00:00</div>
+  <div id="date"></div>
+
+  <div class="icons">
+    <div class="app">📞</div>
+    <div class="app">💬</div>
+    <div class="app">📷</div>
+    <div class="app">🎵</div>
+    <div class="app">🌐</div>
+    <div class="app">⚙️</div>
+  </div>
 </div>
 
 <h3>Choose Your Theme</h3>
 
-<button onclick="theme('#173c35','#101820')">Emerald</button>
-<button onclick="theme('#8a641c','#241600')">Gold</button>
-<button onclick="theme('#693a91','#211135')">Purple</button>
-<button onclick="theme('#13547a','#101820')">Ocean</button>
+<button onclick="theme('#173c35','#101820')">
+Emerald
+</button>
+
+<button onclick="theme('#b8860b','#161616')">
+Gold
+</button>
+
+<button onclick="theme('#8035a8','#211038')">
+Purple
+</button>
+
+<button onclick="theme('#0077b6','#03045e')">
+Ocean
+</button>
 
 <h3>Custom Wallpaper</h3>
-<input type="file" accept="image/*"
-onchange="wallpaper(event)">
+
+<input type="file" accept="image/*" onchange="wallpaper(event)">
 
 <script>
-function theme(a,b){
- document.getElementById('phone').style.background=
- 'linear-gradient(145deg,'+a+','+b+')';
+function updateClock() {
+  const now = new Date();
+
+  document.getElementById('clock').textContent =
+    now.toLocaleTimeString([], {
+      hour: '2-digit',
+      minute: '2-digit'
+    });
+
+  document.getElementById('date').textContent =
+    now.toLocaleDateString([], {
+      weekday: 'long',
+      month: 'long',
+      day: 'numeric'
+    });
 }
-function wallpaper(e){
- const file=e.target.files[0];
- if(!file)return;
- const reader=new FileReader();
- reader.onload=function(){
- const p=document.getElementById('phone');
- p.style.backgroundImage='url('+reader.result+')';
- p.style.backgroundSize='cover';
- p.style.backgroundPosition='center';
- };
- reader.readAsDataURL(file);
+
+setInterval(updateClock, 1000);
+updateClock();
+
+function theme(a,b) {
+  document.getElementById('phone').style.backgroundImage =
+    'linear-gradient(145deg,' + a + ',' + b + ')';
 }
-function update(){
- const d=new Date();
- document.getElementById('clock').textContent=
- d.toLocaleTimeString([],{
- hour:'2-digit',minute:'2-digit'
- });
- document.getElementById('date').textContent=
- d.toDateString();
+
+function wallpaper(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+
+  const reader = new FileReader();
+
+  reader.onload = function(e) {
+    document.getElementById('phone').style.backgroundImage =
+      'url("' + e.target.result + '")';
+  };
+
+  reader.readAsDataURL(file);
 }
-update();
-setInterval(update,1000);
 </script>
+
 </body>
 </html>
+
